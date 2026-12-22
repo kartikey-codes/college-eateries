@@ -35,12 +35,12 @@
          <button type="button"class="toggle-btn">Sign Up</button>
     </div>
     <form id="login" class="input-group">
-         <input type="text"class="input-field"placeholder="VIT Email"
+         <input type="email"class="input-field"placeholder="VIT Email"
          required>
          <input type="text"class="input-field"placeholder="Registration Number"
          required>
          <input type="password"class="input-field" placeholder="Enter Password"
-         required>
+         minlength="6" required>
         <input type="checkbox" class="chech-box"><span>Remember Password</span>
         <button type="submit" class="submit-btn"><a href="studentlogin.html">Sign in</a></button>
     
@@ -49,9 +49,9 @@
     <form id="register" class="input-group">
          <input type="text"class="input-field" placeholder="User Id"required>
          <input type="email"class="input-field"placeholder="Email Id"required>
-         <input type="text"class="input-field"placeholder="Enter Password"
-          required>
-         <input type="checkbox"class="chech-box"><span>Iagree to the terms &  conditions</span>
+         <input type="password"class="input-field"placeholder="Enter Password"
+          minlength="6" required>
+         <input type="checkbox"class="chech-box" required><span>Iagree to the terms &  conditions</span>
          <button type="submit"class="submit-btn">Register</button>
 
     </form>

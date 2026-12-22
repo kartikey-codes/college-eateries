@@ -15,10 +15,6 @@
         <script language="javascript" type="text/javascript" src="asd.js">
         </script>
 
-<script language="javascript" type="text/javascript" src="asd.js">
-</script>
-      
-
     </head>
         <body>
             
@@ -40,18 +36,21 @@
     <form id="login" class="input-group">
          <input type="text"class="input-field"placeholder="CHEF CODE"
          required>
-         <input type="text"class="input-field" placeholder="Enter Password"
-         required>
+         <label for="eaterylogin-password" class="sr-only">Password</label>
+         <input type="password" id="eaterylogin-password" class="input-field" placeholder="Enter Password"
+         minlength="6" required>
         <input type="checkbox" class="chech-box"><span>Remember Password</span>
         <button type="submit" class="submit-btn"><a href="index.html">Log in</a></button>
         <div class="need"><h3>Need an Account....<a href="eaterysignup.html">Sign in</a></h3></div>
     </form>   
     <form id="register" class="input-group">
          <input type="text"class="input-field" placeholder="User Id"required>
-         <input type="email"class="input-field"placeholder="Email Id"required>
-         <input type="text"class="input-field"placeholder="Enter Password"
-          required>
-         <input type="checkbox"class="chech-box"><span>Iagree to the terms &  conditions</span>
+         <label for="eaterylogin-register-email" class="sr-only">Email Id</label>
+         <input type="email" id="eaterylogin-register-email" class="input-field"placeholder="Email Id"required>
+         <label for="eaterylogin-register-password" class="sr-only">Password</label>
+         <input type="password" id="eaterylogin-register-password" class="input-field"placeholder="Enter Password"
+          minlength="6" required>
+         <label for="eaterylogin-register-terms"><input type="checkbox"class="chech-box" id="eaterylogin-register-terms" required><span>Iagree to the terms &  conditions</span></label>
          <button type="submit"class="submit-btn">Register</button>
     </form>
     </div>
