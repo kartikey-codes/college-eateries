@@ -5,8 +5,17 @@
 // them without depending on page-specific field ids.
 
 (function () {
-    var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+$/;
     var MIN_PASSWORD_LENGTH = 6;
+
+    function isValidEmail(value) {
+        if (!EMAIL_PATTERN.test(value)) {
+            return false;
+        }
+        var domain = value.slice(value.indexOf('@') + 1);
+        var dotIndex = domain.indexOf('.');
+        return dotIndex > 0 && dotIndex < domain.length - 1;
+    }
 
     function clearFieldError(field) {
         field.classList.remove('input-error');
@@ -42,13 +51,13 @@
             return false;
         }
 
-        if (field.type === 'email' && value !== '' && !EMAIL_PATTERN.test(value)) {
+        if (field.type === 'email' && value !== '' && !isValidEmail(value)) {
             showFieldError(field, 'Enter a valid email address.');
             return false;
         }
 
         if (field.type === 'password' && value !== '') {
-            var minLength = parseInt(field.getAttribute('minlength'), 10) || MIN_PASSWORD_LENGTH;
+            var minLength = Number.parseInt(field.getAttribute('minlength'), 10) || MIN_PASSWORD_LENGTH;
             if (value.length < minLength) {
                 showFieldError(field, 'Password must be at least ' + minLength + ' characters long.');
                 return false;
