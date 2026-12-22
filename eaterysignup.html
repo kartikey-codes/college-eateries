@@ -11,7 +11,9 @@
 
         <!-- custom css file link  -->
         <link rel="stylesheet" href="main.css">
-        
+
+        <script language="javascript" type="text/javascript" src="asd.js">
+        </script>
 
 
     </head>
@@ -33,21 +35,21 @@
          <button type="button"class="toggle-btn">Sign Up</button>
     </div>
     <form id="login" class="input-group">
-         <input type="text"class="input-field"placeholder="Email"
+         <input type="email"class="input-field"placeholder="Email"
          required>
          <input type="text"class="input-field"placeholder="Chef code"
          required>
-         <input type="text"class="input-field" placeholder="Enter Password"
-         required>
+         <input type="password"class="input-field" placeholder="Enter Password"
+         minlength="6" required>
         <input type="checkbox" class="chech-box"><span>Remember Password</span>
         <button type="submit" class="submit-btn"><a href="eaterylogin.html">Sign in</a></button>
     </form>   
     <form id="register" class="input-group">
          <input type="text"class="input-field" placeholder="User Id"required>
          <input type="email"class="input-field"placeholder="Email Id"required>
-         <input type="text"class="input-field"placeholder="Enter Password"
-          required>
-         <input type="checkbox"class="chech-box"><span>Iagree to the terms &  conditions</span>
+         <input type="password"class="input-field"placeholder="Enter Password"
+          minlength="6" required>
+         <input type="checkbox"class="chech-box" required><span>Iagree to the terms &  conditions</span>
          <button type="submit"class="submit-btn">Register</button>
     </form>
     </div>

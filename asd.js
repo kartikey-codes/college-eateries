@@ -1,32 +1,96 @@
-asd.js
+// asd.js
+// Client-side validation for the login/signup forms used across this site.
+// Applies generically to every <form class="input-group"> found on the page
+// (student/eatery login and register forms), so one script covers all of
+// them without depending on page-specific field ids.
 
-function vald()
-{
+(function () {
+    var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    var MIN_PASSWORD_LENGTH = 6;
 
-var user = document.getElementById('nam').value
+    function clearFieldError(field) {
+        field.classList.remove('input-error');
+        var next = field.nextElementSibling;
+        if (next && next.classList && next.classList.contains('error-text')) {
+            next.parentNode.removeChild(next);
+        }
+    }
 
-var pass = document.getElementById('pass').value
+    function showFieldError(field, message) {
+        clearFieldError(field);
+        field.classList.add('input-error');
+        var error = document.createElement('small');
+        error.className = 'error-text';
+        error.textContent = message;
+        field.insertAdjacentElement('afterend', error);
+    }
 
-var pass1 = document.getElementByName("pass").value;
-var pass2 = document.getElementByName("conpass").value;
-if(conpass != null)
-{
-if(pass1 != pass2)
-{
-window.alert("Password and Confirm Password must be same");
-return false;
-}
+    function validateField(field) {
+        if (field.type === 'checkbox') {
+            if (field.required && !field.checked) {
+                showFieldError(field, 'You must check this box to continue.');
+                return false;
+            }
+            clearFieldError(field);
+            return true;
+        }
 
-localStorage.setItem("username", "user");
-localStorage.setItem("password", "pass");
-}
+        var value = field.value.trim();
 
-else{
-  
-if(user!= localStorage.getItem("username") || pass!=localStorage.getItem("password"))
-{
-window.alert("Username or password is incorrect");
-return false;
-}
-}
-}
+        if (field.required && value === '') {
+            showFieldError(field, 'This field is required.');
+            return false;
+        }
+
+        if (field.type === 'email' && value !== '' && !EMAIL_PATTERN.test(value)) {
+            showFieldError(field, 'Enter a valid email address.');
+            return false;
+        }
+
+        if (field.type === 'password' && value !== '') {
+            var minLength = parseInt(field.getAttribute('minlength'), 10) || MIN_PASSWORD_LENGTH;
+            if (value.length < minLength) {
+                showFieldError(field, 'Password must be at least ' + minLength + ' characters long.');
+                return false;
+            }
+        }
+
+        clearFieldError(field);
+        return true;
+    }
+
+    function validateForm(form) {
+        var isValid = true;
+        var fields = form.querySelectorAll('input');
+        for (var i = 0; i < fields.length; i++) {
+            if (!validateField(fields[i])) {
+                isValid = false;
+            }
+        }
+        return isValid;
+    }
+
+    function onDomReady() {
+        var forms = document.querySelectorAll('form.input-group');
+        forms.forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                if (!validateForm(form)) {
+                    event.preventDefault();
+                }
+            });
+
+            var fields = form.querySelectorAll('input');
+            fields.forEach(function (field) {
+                field.addEventListener('blur', function () {
+                    validateField(field);
+                });
+            });
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', onDomReady);
+    } else {
+        onDomReady();
+    }
+})();
